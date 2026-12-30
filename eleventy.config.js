@@ -23,7 +23,8 @@ export default async function (eleventyConfig) {
     // For example, `./public/css/` ends up in `_site/css/`
     eleventyConfig
         .addPassthroughCopy({ "./public/": "/" })
-        .addPassthroughCopy("./content/feed/pretty-atom-feed.xsl");
+        .addPassthroughCopy("./content/feed/pretty-atom-feed.xsl")
+        .addPassthroughCopy("./content/feed/xslt-polyfill.min.js");
 
     // Run Eleventy when these files change:
     // https://www.11ty.dev/docs/watch-serve/#add-your-own-watch-targets
@@ -123,6 +124,7 @@ export default async function (eleventyConfig) {
         type: "atom", // or "rss", "json"
         outputPath: "/feed/feed.xml",
         stylesheet: "pretty-atom-feed.xsl",
+        script: "xslt-polyfill.min.js",
         templateData: {
             eleventyNavigation: {
                 key: "Feed",
